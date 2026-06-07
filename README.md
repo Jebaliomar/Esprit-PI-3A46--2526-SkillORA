@@ -77,6 +77,9 @@ Projet realise par les etudiants de la classe 3A46 - Annee universitaire 2025-20
 ## Encadrante
 
 Tuteur / Encadrante : Sana Fayechi
+                      Omar fitouri 
+                      Meriem MRIRI 
+                      Asma AYARI
 
 ## Annee universitaire
 
