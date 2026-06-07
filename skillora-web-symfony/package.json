@@ -1,0 +1,20 @@
+{
+  "name": "skillora",
+  "version": "1.0.0",
+  "description": "SkillORA - Premium Online Learning Platform",
+  "scripts": {
+    "dev": "npx tailwindcss -i ./assets/styles/app.css -o ./public/build/app.css --watch",
+    "build": "npx tailwindcss -i ./assets/styles/app.css -o ./public/build/app.css --minify"
+  },
+  "devDependencies": {
+    "@hotwired/stimulus": "^3.0.0",
+    "@symfony/stimulus-bridge": "^3.2.0 || ^4.0.0",
+    "@tailwindcss/aspect-ratio": "^0.4.2",
+    "@tailwindcss/forms": "^0.5.7",
+    "@tailwindcss/typography": "^0.5.10",
+    "tailwindcss": "^3.4.0"
+  },
+  "dependencies": {
+    "three": "^0.182.0"
+  }
+}

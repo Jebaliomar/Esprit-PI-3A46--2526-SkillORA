@@ -1,0 +1,431 @@
+/* Forum Styles */
+
+/* Root background */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    -skillora-ink: #182033;
+    -skillora-muted: #64748b;
+    -skillora-soft: #f7f9fc;
+    -skillora-card: #ffffff;
+    -skillora-line: #dbe3ef;
+    -skillora-blue: #2563eb;
+    -skillora-cyan: #0891b2;
+    -skillora-emerald: #059669;
+    -skillora-rose: #dc2626;
+    -fx-background-color:
+        radial-gradient(center 12% 8%, radius 70%, rgba(224,242,254,0.86), transparent 58%),
+        radial-gradient(center 92% 5%, radius 76%, rgba(237,233,254,0.78), transparent 55%),
+        linear-gradient(to bottom right, #f7f9fc, #eef3f9 58%, #f8fbff);
+}
+
+.root-alt {
+    -fx-background-color:
+        radial-gradient(center 12% 8%, radius 70%, rgba(224,242,254,0.86), transparent 58%),
+        radial-gradient(center 92% 5%, radius 76%, rgba(237,233,254,0.78), transparent 55%),
+        linear-gradient(to bottom right, #f7f9fc, #eef3f9 58%, #f8fbff);
+}
+
+/* Header styles */
+.header {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);
+}
+
+.header-alt {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #e8edf5 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* Button styles */
+.btn-secondary {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #475569;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-padding: 8 16 8 16;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+}
+
+.btn-primary {
+    -fx-background-color: #0891b2;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-font-size: 14px;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 11 28 11 28;
+    -fx-effect: dropshadow(gaussian, rgba(8,145,178,0.35), 10, 0, 0, 3);
+}
+
+.btn-primary-alt {
+    -fx-background-color: #0891b2;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-font-size: 14px;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 11 22 11 22;
+}
+
+.btn-refresh {
+    -fx-background-color: #0e7490;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-padding: 8 16 8 16;
+}
+
+.btn-admin {
+    -fx-background-color: white;
+    -fx-text-fill: #0e7490;
+    -fx-font-weight: 700;
+    -fx-font-size: 14px;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(8,145,178,0.35);
+    -fx-border-width: 1.5;
+    -fx-cursor: hand;
+    -fx-padding: 11 18 11 18;
+}
+
+.btn-edit {
+    -fx-background-color: rgba(8,145,178,0.08);
+    -fx-text-fill: #0e7490;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-padding: 8 16 8 16;
+}
+
+.btn-delete {
+    -fx-background-color: #fef2f2;
+    -fx-text-fill: #dc2626;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-padding: 8 16 8 16;
+}
+
+.btn-search {
+    -fx-background-color: #0891b2;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-cursor: hand;
+    -fx-padding: 9 20 9 20;
+}
+
+.btn-reset {
+    -fx-background-color: white;
+    -fx-text-fill: #64748b;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5;
+    -fx-cursor: hand;
+    -fx-padding: 9 18 9 18;
+}
+
+/* Label styles */
+.label-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 700;
+}
+
+.label-title-large {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 700;
+    -fx-font-size: 24px;
+}
+
+.label-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+}
+
+.label-user {
+    -fx-text-fill: #0e7490;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+}
+
+.label-user-alt {
+    -fx-text-fill: #0891b2;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+}
+
+.label-user-alt2 {
+    -fx-text-fill: #0891b2;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+}
+
+.label-field {
+    -fx-text-fill: #374151;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+}
+
+.label-meta {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+
+.label-meta-value {
+    -fx-text-fill: #475569;
+    -fx-font-size: 13px;
+}
+
+.label-meta-value-alt {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+}
+
+.label-meta-value-blue {
+    -fx-text-fill: #0891b2;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+.label-content {
+    -fx-text-fill: #334155;
+    -fx-font-size: 14px;
+    -fx-line-spacing: 4;
+}
+
+.label-error {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+.label-section {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 700;
+    -fx-font-size: 18px;
+}
+
+.label-section-small {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 700;
+    -fx-font-size: 16px;
+}
+
+.label-post-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 700;
+    -fx-font-size: 22px;
+}
+
+/* Input styles */
+.input-field {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-border-width: 1.5;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 14px;
+    -fx-text-fill: #1e293b;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.text-area {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-border-width: 1.5;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 14px;
+    -fx-text-fill: #1e293b;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.search-field {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-border-width: 1.5;
+    -fx-padding: 9 14 9 14;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1e293b;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-border-width: 1.5;
+    -fx-font-size: 13px;
+}
+
+/* Card styles */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 16, 0, 0, 4);
+}
+
+.card-small {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 16, 0, 0, 4);
+}
+
+/* Scroll pane */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Divider */
+.divider {
+    -fx-background-color: #f1f5f9;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+/* Gradient accent */
+.gradient-accent {
+    -fx-background-color: linear-gradient(to right, #0891b2, #06b6d4, #22d3ee);
+    -fx-pref-height: 4;
+    -fx-min-height: 4;
+}
+
+/* Spacer */
+.spacer-small {
+    -fx-pref-height: 6;
+}
+
+.spacer-medium {
+    -fx-pref-height: 16;
+}
+
+.spacer-large {
+    -fx-pref-height: 18;
+}
+
+/* =============================================================
+   DARK MODE — activated when root has .theme-dark class
+   ============================================================= */
+
+.theme-dark .root,
+.theme-dark .root-alt {
+    -fx-background-color: #0B1220;
+}
+
+.theme-dark .header,
+.theme-dark .header-alt {
+    -fx-background-color: #111827;
+    -fx-border-color: transparent transparent #1F2937 transparent;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 10, 0, 0, 3);
+}
+
+.theme-dark .btn-secondary {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-border-color: #334155;
+}
+
+.theme-dark .btn-admin {
+    -fx-background-color: #111827;
+    -fx-text-fill: #22d3ee;
+    -fx-border-color: rgba(34, 211, 238, 0.35);
+}
+
+.theme-dark .btn-reset {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-border-color: #334155;
+}
+
+.theme-dark .btn-edit {
+    -fx-background-color: rgba(34, 211, 238, 0.15);
+    -fx-text-fill: #22d3ee;
+}
+
+.theme-dark .btn-delete {
+    -fx-background-color: rgba(239, 68, 68, 0.15);
+    -fx-text-fill: #f87171;
+}
+
+.theme-dark .label-title,
+.theme-dark .label-title-large,
+.theme-dark .label-section,
+.theme-dark .label-section-small,
+.theme-dark .label-post-title {
+    -fx-text-fill: #F8FAFC;
+}
+
+.theme-dark .label-subtitle,
+.theme-dark .label-meta-value,
+.theme-dark .label-meta-value-alt {
+    -fx-text-fill: #94A3B8;
+}
+
+.theme-dark .label-user,
+.theme-dark .label-user-alt,
+.theme-dark .label-user-alt2,
+.theme-dark .label-meta-value-blue {
+    -fx-text-fill: #22d3ee;
+}
+
+.theme-dark .label-field {
+    -fx-text-fill: #CBD5E1;
+}
+
+.theme-dark .label-meta {
+    -fx-text-fill: #64748B;
+}
+
+.theme-dark .label-content {
+    -fx-text-fill: #E2E8F0;
+}
+
+.theme-dark .input-field,
+.theme-dark .text-area,
+.theme-dark .search-field {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #334155;
+    -fx-text-fill: #F8FAFC;
+    -fx-prompt-text-fill: #64748B;
+}
+
+.theme-dark .input-field:focused,
+.theme-dark .text-area:focused,
+.theme-dark .search-field:focused {
+    -fx-border-color: #22d3ee;
+}

@@ -1,0 +1,50 @@
+# IntelliJ
+.idea/
+.vscode/
+*.iml
+out/
+
+# Java / Maven / Gradle
+target/
+build/
+.gradle/
+
+# Symfony
+vendor/
+var/
+.env
+.env.local
+.env.*.local
+
+# Monorepo modules
+**/vendor/
+**/var/
+**/.env
+**/.env.local
+**/.env.*.local
+**/public/uploads/
+**/node_modules/
+**/.idea/
+**/*.iml
+**/out/
+**/target/
+**/build/
+**/.gradle/
+**/.vscode/
+**/.phpunit.cache/
+**/app.properties
+**/groq.properties
+**/uploads/
+**/logs/
+
+# General
+*.log
+*.zip
+*.rar
+.DS_Store
+Thumbs.db
+node_modules/
+public/uploads/
+dist/
+
+skillora-web-symfony/public/avatars/

@@ -1,0 +1,510 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block title %}{{ lesson.title }} - {{ course.title }}{% endblock %}
+
+{% block body %}
+<div class="bg-navy-50 dark:bg-navy-900/30 min-h-screen">
+  <div class="container-wide py-8">
+
+    {# Breadcrumb #}
+    <nav class="breadcrumb mb-6">
+      <a href="{{ path('app_home') }}" class="breadcrumb-link">Home</a>
+      <i data-lucide="chevron-right" class="w-4 h-4 breadcrumb-separator"></i>
+      <a href="{{ path('courses_index') }}" class="breadcrumb-link">Courses</a>
+      <i data-lucide="chevron-right" class="w-4 h-4 breadcrumb-separator"></i>
+      <a href="{{ path('course_show', {courseId: course.id}) }}" class="breadcrumb-link">{{ course.title }}</a>
+      <i data-lucide="chevron-right" class="w-4 h-4 breadcrumb-separator"></i>
+      <span class="text-navy-900 dark:text-white">{{ lesson.title }}</span>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+
+      {# Sidebar - Sections + Lessons #}
+      <aside class="lg:w-80 shrink-0">
+        <div class="card p-4 lg:sticky lg:top-24">
+          <div class="mb-4">
+            <h2 class="font-display font-semibold text-navy-900 dark:text-white">
+              Course content
+            </h2>
+            <p class="text-body-sm text-navy-500 mt-1">{{ course.title }}</p>
+          </div>
+
+          <div class="divide-y divide-navy-100 dark:divide-navy-800">
+            {% for item in sections %}
+              {% set s = item.section %}
+              <details class="group py-2" {{ s.id == section.id ? 'open' : '' }}>
+                <summary class="flex items-center justify-between px-2 py-2 cursor-pointer rounded-xl hover:bg-navy-50 dark:hover:bg-navy-800/50 transition-colors">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-navy-400 group-open:rotate-180 transition-transform"></i>
+                    <span class="font-medium text-navy-900 dark:text-white truncate">{{ s.title }}</span>
+                  </div>
+                  <span class="text-caption text-navy-400">{{ item.lessons|length }}</span>
+                </summary>
+
+                <div class="mt-2 space-y-1 px-2">
+                  {% for l in item.lessons %}
+                    <a
+                      href="{{ path('lesson_show', {courseId: course.id, lessonId: l.id}) }}"
+                      class="flex items-center gap-2 rounded-xl px-3 py-2 text-body-sm transition-colors
+                        {{ l.id == lesson.id
+                          ? 'bg-harbor-600 text-white'
+                          : 'text-navy-700 dark:text-navy-300 hover:bg-navy-50 dark:hover:bg-navy-800/50' }}"
+                    >
+                      {% set t = l.type|default('text') %}
+                      {% if t == 'video' %}
+                        <i data-lucide="play-circle" class="w-4 h-4 {{ l.id == lesson.id ? 'text-white' : 'text-navy-400' }}"></i>
+                      {% elseif t == 'pdf' %}
+                        <i data-lucide="file-text" class="w-4 h-4 {{ l.id == lesson.id ? 'text-white' : 'text-navy-400' }}"></i>
+                      {% else %}
+                        <i data-lucide="align-left" class="w-4 h-4 {{ l.id == lesson.id ? 'text-white' : 'text-navy-400' }}"></i>
+                      {% endif %}
+                      <span class="min-w-0 truncate">{{ l.title }}</span>
+                    </a>
+                  {% endfor %}
+                </div>
+              </details>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+
+      {# Main - Lesson Content #}
+      <main class="flex-1">
+        {% if app.user %}
+          {% if is_enrolled %}
+            <section class="mb-6 rounded-2xl border border-navy-200 dark:border-navy-700 bg-white dark:bg-navy-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <p class="text-body-sm font-semibold text-navy-800 dark:text-navy-100">
+                  Course Progress
+                </p>
+                <span class="text-body-sm font-semibold text-harbor-600 dark:text-harbor-400">{{ course_progress }}%</span>
+              </div>
+
+              <div class="h-2.5 rounded-full bg-navy-100 dark:bg-navy-800 overflow-hidden mb-2">
+                <div class="h-full bg-gradient-to-r from-harbor-500 to-harbor-600 rounded-full" style="width: {{ course_progress }}%"></div>
+              </div>
+
+              <p class="text-caption text-navy-500 dark:text-navy-400">
+                {{ completed_lessons }} / {{ total_lessons }} lessons completed
+                {% if lesson_auto_completed %} · This lesson was marked completed automatically.{% endif %}
+              </p>
+
+              {% if certificate %}
+                <a href="{{ path('certificate_download', {certificateCode: certificate.certificateCode}) }}" class="btn-primary btn-sm mt-3 inline-flex">
+                  <i data-lucide="badge-check" class="w-4 h-4"></i>
+                  Download Certificate
+                </a>
+              {% endif %}
+            </section>
+          {% else %}
+            <section class="mb-6 rounded-2xl border border-warning-200 dark:border-warning-800 bg-warning-50/60 dark:bg-warning-900/20 p-4">
+              <p class="text-body-sm text-warning-800 dark:text-warning-200">
+                You are viewing this lesson as a guest. Enroll in the course to track progress and earn a certificate.
+              </p>
+              <form method="post" action="{{ path('course_enroll', {courseId: course.id}) }}" class="mt-3">
+                <input type="hidden" name="_token" value="{{ csrf_token('enroll_course_' ~ course.id) }}">
+                <button type="submit" class="btn-primary btn-sm">
+                  <i data-lucide="user-plus" class="w-4 h-4"></i>
+                  Enroll Now
+                </button>
+              </form>
+            </section>
+          {% endif %}
+        {% endif %}
+
+        <div class="card overflow-hidden">
+          <div class="p-6 border-b border-navy-100 dark:border-navy-800">
+            <h1 class="font-display font-bold text-display-sm text-navy-900 dark:text-white">
+              {{ lesson.title }}
+            </h1>
+            <p class="text-body-sm text-navy-500 mt-1">
+              {{ section.title }} · {{ course.title }}
+            </p>
+          </div>
+
+          <div class="p-6">
+            {% set t = lesson.type|default('text') %}
+
+            {% if t in ['text', 'pdf'] %}
+              <section
+                class="ai-summary-shell mb-6 rounded-2xl border border-navy-200 dark:border-navy-700 p-5 md:p-6"
+                id="lesson-ai-summary"
+                data-endpoint="{{ path('lesson_summary', {courseId: course.id, lessonId: lesson.id}) }}"
+                data-csrf-token="{{ csrf_token('lesson_summary_' ~ lesson.id) }}"
+              >
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 min-w-0">
+                  <div class="min-w-0">
+                    <p class="text-caption uppercase tracking-[0.18em] text-harbor-700 dark:text-harbor-300">AI Assistant</p>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-navy-900 dark:text-white mt-1">Lesson Summary</h2>
+                    <p class="text-body-sm text-navy-600 dark:text-navy-300 mt-1">
+                      Create a quick study digest from this {{ t == 'pdf' ? 'PDF document' : 'lesson text' }}.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    id="generate-summary-btn"
+                    class="ai-summary-btn inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shrink-0"
+                  >
+                    <span class="ai-orb" aria-hidden="true"></span>
+                    <span class="btn-label">Summarize with AI</span>
+                  </button>
+                </div>
+
+                <div id="summary-status" class="mt-4 hidden rounded-xl border border-navy-200 dark:border-navy-700 bg-white dark:bg-navy-900 p-4">
+                  <div class="summary-loading flex items-center gap-3 text-navy-700 dark:text-navy-200 min-w-0">
+                    <span class="loading-ring" aria-hidden="true"></span>
+                    <span class="truncate md:whitespace-normal">Analyzing lesson content and preparing your summary...</span>
+                  </div>
+                </div>
+
+                <div id="summary-result" class="mt-4 hidden rounded-xl border border-navy-200 dark:border-navy-700 bg-white dark:bg-navy-900 p-4 md:p-5 min-w-0 overflow-hidden">
+                  <div class="flex items-center justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-2 text-harbor-700 dark:text-harbor-300 min-w-0">
+                      <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+                      <span class="text-caption uppercase tracking-[0.16em] font-semibold">Generated Summary</span>
+                    </div>
+                    <button
+                      type="button"
+                      id="summary-toggle-btn"
+                      class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg border border-navy-200 dark:border-navy-700 text-navy-600 dark:text-navy-300 hover:bg-navy-50 dark:hover:bg-navy-800 transition-colors shrink-0"
+                    >
+                      Hide
+                    </button>
+                  </div>
+                  <div id="summary-body">
+                    <pre id="summary-text" class="summary-output text-body-sm text-navy-800 dark:text-navy-100"></pre>
+                  </div>
+                </div>
+              </section>
+            {% endif %}
+
+            {% if t == 'video' %}
+              {% if lesson.filePath %}
+                <video controls class="w-full rounded-2xl border border-navy-100 dark:border-navy-800">
+                  <source src="{{ lesson.filePath }}">
+                  Your browser does not support the video tag.
+                </video>
+              {% else %}
+                <p class="text-body-md text-navy-600 dark:text-navy-300">No video uploaded.</p>
+              {% endif %}
+
+            {% elseif t == 'pdf' %}
+              {% if lesson.filePath %}
+                <div class="rounded-2xl overflow-hidden border border-navy-100 dark:border-navy-800 bg-white dark:bg-navy-950">
+                  <iframe
+                    src="{{ lesson.filePath }}"
+                    class="w-full"
+                    style="height: 75vh;"
+                    title="PDF preview"
+                  ></iframe>
+                </div>
+                <p class="text-caption text-navy-500 mt-3">
+                  If the preview doesn’t show, open the file in a new tab:
+                  <a class="underline" href="{{ lesson.filePath }}" target="_blank" rel="noopener">Open PDF</a>
+                </p>
+              {% else %}
+                <p class="text-body-md text-navy-600 dark:text-navy-300">No PDF uploaded.</p>
+              {% endif %}
+
+            {% else %}
+              {% if lesson.content %}
+                <article class="lesson-content prose dark:prose-invert max-w-none">
+                  {{ lesson.content|raw }}
+                </article>
+              {% else %}
+                <div class="rounded-2xl border border-navy-100 dark:border-navy-800 bg-navy-50 dark:bg-navy-900/30 p-6">
+                  <p class="text-body-md text-navy-600 dark:text-navy-300">No content yet.</p>
+                </div>
+              {% endif %}
+            {% endif %}
+
+          </div>
+
+          {# Prev / Next navigation #}
+          <div class="p-6 border-t border-navy-100 dark:border-navy-800">
+            <div class="flex items-center justify-between gap-4">
+              {% if prev_lesson %}
+                <a
+                  href="{{ path('lesson_show', {courseId: course.id, lessonId: prev_lesson.id}) }}"
+                  class="btn-secondary btn-sm"
+                >
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  Previous
+                </a>
+              {% else %}
+                <span class="btn-secondary btn-sm opacity-50 pointer-events-none select-none">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  Previous
+                </span>
+              {% endif %}
+
+              <a href="{{ path('course_show', {courseId: course.id}) }}" class="btn-ghost btn-sm">
+                Back to course
+              </a>
+
+              {% if next_lesson %}
+                <a
+                  href="{{ path('lesson_show', {courseId: course.id, lessonId: next_lesson.id}) }}"
+                  class="btn-primary btn-sm"
+                >
+                  Next
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+              {% else %}
+                <span class="btn-primary btn-sm opacity-50 pointer-events-none select-none">
+                  Next
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .lesson-content :where(h1,h2,h3,h4){ margin-top: 1.1em; margin-bottom: .5em; }
+  .lesson-content :where(p,ul,ol,blockquote){ margin-top: .6em; margin-bottom: .8em; }
+  .lesson-content :where(ul){ list-style: disc; padding-left: 1.25rem; }
+  .lesson-content :where(ol){ list-style: decimal; padding-left: 1.25rem; }
+  .lesson-content :where(li){ margin: .25em 0; }
+  .lesson-content :where(blockquote){
+    border-left: 4px solid rgb(229 231 235);
+    padding-left: 1rem;
+    color: rgb(55 65 81);
+  }
+  .lesson-content :where(pre){
+    background: rgb(17 24 39);
+    color: rgb(249 250 251);
+    padding: 12px;
+    border-radius: 14px;
+    overflow-x: auto;
+  }
+  .lesson-content :where(code){
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: .95em;
+  }
+  .lesson-content :where(table){
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  .lesson-content :where(th,td){
+    border: 1px solid rgb(229 231 235);
+    padding: .55rem .6rem;
+    vertical-align: top;
+  }
+  .ai-summary-shell{
+    background:
+      radial-gradient(110% 130% at 0% 0%, rgba(14, 165, 233, .10), transparent 60%),
+      linear-gradient(160deg, rgba(248, 252, 255, .96), rgba(255, 255, 255, .98));
+  }
+  .dark .ai-summary-shell{
+    background:
+      radial-gradient(110% 130% at 0% 0%, rgba(14, 165, 233, .16), transparent 60%),
+      linear-gradient(160deg, rgba(13, 25, 40, .95), rgba(11, 22, 36, .98));
+  }
+  .ai-summary-btn{
+    background: linear-gradient(120deg, #0ea5e9, #0284c7 48%, #10b981);
+    box-shadow: 0 8px 22px rgba(2, 132, 199, .28);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .ai-summary-btn:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(2, 132, 199, .34);
+    filter: saturate(1.08);
+  }
+  .ai-summary-btn:disabled{
+    opacity: .7;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .ai-orb{
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 0 0 0 rgba(255,255,255,.8);
+    animation: orbPulse 1.8s infinite ease-out;
+  }
+  .loading-ring{
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    border: 2px solid rgba(14, 165, 233, .25);
+    border-top-color: rgba(14, 165, 233, 1);
+    animation: spin 1s linear infinite;
+  }
+  .summary-output{
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-x: hidden;
+    padding-right: .1rem;
+    line-height: 1.7;
+    animation: fadeSlideIn .45s ease both;
+  }
+  @keyframes spin{
+    to{ transform: rotate(360deg); }
+  }
+  @keyframes orbPulse{
+    0%{ box-shadow: 0 0 0 0 rgba(255,255,255,.7); }
+    75%{ box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+  }
+  @keyframes fadeSlideIn{
+    from{ opacity: 0; transform: translateY(8px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+</style>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+  (function() {
+    const wrapper = document.getElementById('lesson-ai-summary');
+    if (!wrapper) return;
+
+    const endpoint = wrapper.dataset.endpoint;
+    const csrfToken = wrapper.dataset.csrfToken;
+    const button = document.getElementById('generate-summary-btn');
+    const buttonLabel = button ? button.querySelector('.btn-label') : null;
+    const statusBox = document.getElementById('summary-status');
+    const resultBox = document.getElementById('summary-result');
+    const summaryBody = document.getElementById('summary-body');
+    const summaryText = document.getElementById('summary-text');
+    const toggleBtn = document.getElementById('summary-toggle-btn');
+
+    if (!button || !statusBox || !resultBox || !summaryText || !summaryBody || !endpoint || !csrfToken) return;
+
+    let summaryExpanded = true;
+    let cooldownUntil = 0;
+    let cooldownInterval = null;
+
+    const syncToggle = () => {
+      if (!toggleBtn) return;
+      toggleBtn.textContent = summaryExpanded ? 'Hide' : 'Show';
+      summaryBody.classList.toggle('hidden', !summaryExpanded);
+    };
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        summaryExpanded = !summaryExpanded;
+        syncToggle();
+      });
+    }
+
+    const setLoading = (isLoading) => {
+      button.disabled = isLoading;
+      if (buttonLabel) {
+        buttonLabel.textContent = isLoading ? 'Generating...' : 'Summarize with AI';
+      }
+      statusBox.classList.toggle('hidden', !isLoading);
+    };
+
+    const startCooldown = (seconds) => {
+      cooldownUntil = Date.now() + (seconds * 1000);
+      button.disabled = true;
+
+      if (cooldownInterval) {
+        clearInterval(cooldownInterval);
+      }
+
+      const updateCooldownLabel = () => {
+        const remainingMs = cooldownUntil - Date.now();
+        if (remainingMs <= 0) {
+          if (cooldownInterval) {
+            clearInterval(cooldownInterval);
+            cooldownInterval = null;
+          }
+          button.disabled = false;
+          if (buttonLabel) {
+            buttonLabel.textContent = 'Summarize with AI';
+          }
+          return;
+        }
+
+        const remainingSec = Math.ceil(remainingMs / 1000);
+        if (buttonLabel) {
+          buttonLabel.textContent = `Try again in ${remainingSec}s`;
+        }
+      };
+
+      updateCooldownLabel();
+      cooldownInterval = setInterval(updateCooldownLabel, 250);
+    };
+
+    button.addEventListener('click', async () => {
+      if (Date.now() < cooldownUntil) {
+        return;
+      }
+
+      setLoading(true);
+      resultBox.classList.add('hidden');
+      summaryText.textContent = '';
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+            'X-CSRF-Token': csrfToken,
+          },
+          body: JSON.stringify({ _token: csrfToken }),
+        });
+
+        const rawResponse = await response.text();
+        let data = null;
+        try {
+          data = JSON.parse(rawResponse);
+        } catch (_parseError) {
+          throw new Error('Server returned an unexpected response format. Please refresh and try again.');
+        }
+
+        if (!response.ok || !data.ok) {
+          throw new Error(data.message || 'Failed to generate summary.');
+        }
+
+        summaryText.textContent = data.summary;
+        summaryExpanded = true;
+        syncToggle();
+        if (toggleBtn) {
+          toggleBtn.classList.remove('hidden');
+        }
+        resultBox.classList.remove('hidden');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+
+        startCooldown(6);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : 'Failed to generate summary.';
+        summaryText.textContent = message;
+        summaryExpanded = true;
+        syncToggle();
+        if (toggleBtn) {
+          toggleBtn.classList.remove('hidden');
+        }
+        resultBox.classList.remove('hidden');
+
+        const cooldownSeconds = message.toLowerCase().includes('busy') ? 15 : 5;
+        startCooldown(cooldownSeconds);
+      } finally {
+        if (Date.now() >= cooldownUntil) {
+          setLoading(false);
+        } else {
+          statusBox.classList.add('hidden');
+        }
+      }
+    });
+  })();
+</script>
+{% endblock %}

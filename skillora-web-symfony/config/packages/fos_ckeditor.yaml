@@ -1,0 +1,7 @@
+# Read the documentation: https://symfony.com/doc/current/bundles/FOSCKEditorBundle/index.html
+# FOSCKEditor bundle is not installed, so form theme is disabled
+# To enable it, run: composer require friendsofsymfony/ckeditor-bundle
+
+#twig:
+#    form_themes:
+#        - '@FOSCKEditor/Form/ckeditor_widget.html.twig'

@@ -1,0 +1,3 @@
+skillora.payment.stripe.secretKey=your_local_stripe_test_secret_key
+uploads.root=../skillora-shared/uploads
+uploads.publicPrefix=/uploads

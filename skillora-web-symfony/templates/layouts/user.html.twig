@@ -1,0 +1,90 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block title %}User - SkillORA{% endblock %}
+
+{% block body %}
+  {% set currentRoute = app.request.attributes.get('_route') %}
+
+  <div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <section class="card p-4 sm:p-5 mb-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-display font-bold text-navy-900 dark:text-white">User Workspace</h1>
+          <p class="text-body-sm text-navy-500 dark:text-navy-400 mt-1">Access assessments and games in one place.</p>
+        </div>
+
+        <nav aria-label="User navigation" class="flex flex-wrap gap-2">
+          <a
+            href="{{ path('user_evaluation_index') }}"
+            class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors {{ currentRoute starts with 'user_evaluation' ? 'bg-harbor-600 text-white shadow-soft' : 'bg-navy-100 text-navy-700 hover:bg-navy-200 dark:bg-navy-800 dark:text-navy-200 dark:hover:bg-navy-700' }}"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+            </svg>
+            <span>Assessments</span>
+          </a>
+
+          <a
+            href="{{ path('user_games_index') }}"
+            class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors {{ currentRoute starts with 'user_games' ? 'bg-harbor-600 text-white shadow-soft' : 'bg-navy-100 text-navy-700 hover:bg-navy-200 dark:bg-navy-800 dark:text-navy-200 dark:hover:bg-navy-700' }}"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>Games</span>
+          </a>
+
+          <a
+            href="{{ path('user_hangman_index') }}"
+            class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors {{ currentRoute starts with 'user_hangman' ? 'bg-harbor-600 text-white shadow-soft' : 'bg-navy-100 text-navy-700 hover:bg-navy-200 dark:bg-navy-800 dark:text-navy-200 dark:hover:bg-navy-700' }}"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+            <span>Hangman</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    {% for label, messages in app.flashes %}
+      {% for message in messages %}
+        <div class="mb-4 rounded-xl border px-4 py-3 text-sm font-medium shadow-soft
+          {% if label == 'success' %}
+            border-green-200 bg-green-50 text-green-700 dark:border-green-800 dark:bg-green-900/20 dark:text-green-300
+          {% elseif label in ['danger', 'error'] %}
+            border-red-200 bg-red-50 text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-300
+          {% elseif label == 'warning' %}
+            border-yellow-200 bg-yellow-50 text-yellow-700 dark:border-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-300
+          {% else %}
+            border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-900/20 dark:text-blue-300
+          {% endif %}
+        ">
+          <div class="flex items-start gap-2">
+            {% if label == 'success' %}
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            {% elseif label in ['danger', 'error'] %}
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            {% elseif label == 'warning' %}
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+            {% else %}
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            {% endif %}
+            <span class="leading-relaxed">{{ message }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+  </div>
+{% endblock %}

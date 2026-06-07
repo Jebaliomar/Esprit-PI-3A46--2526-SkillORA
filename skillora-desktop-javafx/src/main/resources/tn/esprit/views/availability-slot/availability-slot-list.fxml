@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Pagination?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="tn.esprit.controllers.availabilityslot.AvailabilitySlotController"
+            stylesheets="@../theme/skillora-pro.css"
+            styleClass="app-root">
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+            <content>
+                <VBox spacing="12.0">
+                    <padding>
+                        <Insets top="14.0" right="12.0" bottom="12.0" left="12.0" />
+                    </padding>
+
+                    <VBox spacing="10.0" style="-fx-background-color: linear-gradient(to right, #2f5fc8, #264fb2); -fx-background-radius: 16; -fx-padding: 22;">
+                        <Label text="Créneaux Horaires"
+                               style="-fx-font-size: 54px; -fx-font-weight: 800; -fx-text-fill: #ffffff;" />
+                        <Label text="Gérez tous les créneaux horaires disponibles pour les rendez-vous."
+                               style="-fx-font-size: 15px; -fx-text-fill: #dbe8ff;" />
+                        <Button fx:id="heroCreateBtn" mnemonicParsing="false" onAction="#handleCreate" text="⊕ Créer un créneau"
+                                style="-fx-background-color: #ffffff; -fx-text-fill: #264fb2; -fx-font-size: 15px; -fx-font-weight: 800; -fx-background-radius: 12; -fx-padding: 10 18;" />
+                    </VBox>
+
+                    <HBox spacing="10.0">
+                        <VBox style="-fx-background-color: #ffffff; -fx-border-color: #d2dff3; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 12;" HBox.hgrow="ALWAYS">
+                            <Label text="Total" style="-fx-text-fill: #6f84aa; -fx-font-size: 13px; -fx-font-weight: 700;" />
+                            <Label fx:id="totalCountLabel" text="0" style="-fx-text-fill: #223a6d; -fx-font-size: 30px; -fx-font-weight: 800;" />
+                        </VBox>
+                        <VBox style="-fx-background-color: #ffffff; -fx-border-color: #d2dff3; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 12;" HBox.hgrow="ALWAYS">
+                            <Label text="Disponibles" style="-fx-text-fill: #16855a; -fx-font-size: 13px; -fx-font-weight: 700;" />
+                            <Label fx:id="availableCountLabel" text="0" style="-fx-text-fill: #223a6d; -fx-font-size: 30px; -fx-font-weight: 800;" />
+                        </VBox>
+                        <VBox style="-fx-background-color: #ffffff; -fx-border-color: #d2dff3; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 12;" HBox.hgrow="ALWAYS">
+                            <Label text="Réservés" style="-fx-text-fill: #264fb2; -fx-font-size: 13px; -fx-font-weight: 700;" />
+                            <Label fx:id="bookedCountLabel" text="0" style="-fx-text-fill: #223a6d; -fx-font-size: 30px; -fx-font-weight: 800;" />
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="8.0" style="-fx-background-color: #ffffff; -fx-border-color: #d2dff3; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 10;">
+                        <Label text="Filtrer:" style="-fx-text-fill: #6f84aa; -fx-font-size: 14px; -fx-font-weight: 700;" />
+                        <Button fx:id="filterAllBtn" onAction="#setFilterAll" text="Tous"
+                                style="-fx-font-size: 13px; -fx-font-weight: 700;" />
+                        <Button fx:id="filterAvailableBtn" onAction="#setFilterAvailable" text="Disponibles"
+                                style="-fx-font-size: 13px; -fx-font-weight: 700;" />
+                        <Button fx:id="filterBookedBtn" onAction="#setFilterBooked" text="Réservés"
+                                style="-fx-font-size: 13px; -fx-font-weight: 700;" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="searchField" promptText="Rechercher (date, heure, lieu...)"
+                                   prefWidth="320.0"
+                                   style="-fx-background-color: #ffffff; -fx-border-color: #b8c8e7; -fx-text-fill: #1f2a44; -fx-prompt-text-fill: #8aa0c6; -fx-background-radius: 12; -fx-border-radius: 12;" />
+                        <Button mnemonicParsing="false" onAction="#clearSearch" text="Effacer"
+                                style="-fx-background-color: #e9effb; -fx-text-fill: #27498d; -fx-font-size: 12px; -fx-font-weight: 700; -fx-background-radius: 10;" />
+                    </HBox>
+
+                    <VBox spacing="10.0" style="-fx-padding: 0 0 8 0;">
+                        <GridPane fx:id="cardsContainer" hgap="40.0" vgap="34.0"
+                                  style="-fx-padding: 24 24 14 24; -fx-alignment: top-center;" />
+                        <Pagination fx:id="slotsPagination" maxPageIndicatorCount="7"
+                                    style="-fx-page-information-visible: false; -fx-padding: 0 18 0 18;" />
+                    </VBox>
+
+                    <HBox spacing="10.0" style="-fx-padding: 10 12 12 12;">
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="statusLabel" text="Ready" style="-fx-text-fill: #4e6491; -fx-font-size: 13px;" />
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
